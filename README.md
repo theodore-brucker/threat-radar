@@ -71,6 +71,8 @@ Python 3 / FastAPI / SQLite (WAL) on the Pi, Cowrie on Ubuntu behind nftables on
 
 Deployment is a git pull: the Pi tracks this repo through a read-only deploy key, and `deploy/update.sh` fetches, syncs dependencies, restarts services, and health-checks the API.
 
+As of 2026-12-04 the project is decommissioned on the Pi, with its data kept; `deploy/README.md` says how it was stopped and how to bring it back.
+
 See `SETUP.md` for build notes.
 
 ## Documentation

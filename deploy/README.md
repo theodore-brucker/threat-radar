@@ -98,3 +98,30 @@ Without `--config` the script reports configuration differences and changes
 nothing, so a routine deploy cannot alter the shape of the deployment by
 accident. With it, units are installed and systemd is reloaded, and the nginx
 config is installed only if `nginx -t` passes.
+
+## Decommissioned on the Pi
+
+As of 2026-12-04 the project is stopped on the Pi to take load off it. The
+Hetzner sensor was shut down on 2026-11-24, so no new data was arriving.
+`deploy/decommission.sh --apply` stopped and disabled every unit under
+`deploy/systemd/` that was installed, timers before their services, and
+removed the `sites-enabled` symlink to the radar vhost before reloading
+nginx. nginx itself still runs. Without `--apply` the script prints what it
+would do and changes nothing.
+
+Nothing was deleted. The database and samples in `data/`, the spool, the
+team's directories under `/var/lib`, the credentials in `/etc/threat-radar/`,
+the service accounts, the unit files and `sites-available/radar` are all
+still on disk, and the script ends by printing how much space each data path
+uses. The units that were enabled, and the nginx symlink, are recorded in
+`/etc/threat-radar/decommissioned`. To bring the project back:
+
+```bash
+sudo /opt/threat-radar/deploy/recommission.sh --apply
+```
+
+That enables and starts the recorded units and puts the symlink back.
+`radar-pull` fails until the sensor is running again. `deploy/update.sh`
+restarts `radar-web`, `radar-ingest` and `radar-enrich`, so running it while
+the project is decommissioned starts those three until the next reboot;
+run `decommission.sh --apply` again afterwards.
